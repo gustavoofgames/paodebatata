@@ -1,93 +1,88 @@
-const parametros = new URLSearchParams(window.location.search);
+const parâmetros = novo URLSearchParams(Janela.localização.procurador);
 
-const serie = parametros.get("name");
-const site = parametros.get("site");
-const qntddeps = parametros.get("eps")
-const chaveprogresso = "progresso_" + serie;
-const episodiosSalvos = JSON.parse(localStorage.getItem(chaveprogresso)) || [];
-const title = document.getElementById("title");
-const animeimg = parametros.get("imagem")
-const imagemAnalise = new Image();
-imagemAnalise.crossOrigin = "anonymous"
-imagemAnalise.src = animeimg
-imagemAnalise.onload = function () {
-    const canvas = document.createElement("canvas");
+const série = parâmetros.Pégar("nome");
+const site = parâmetros.Pégar("site");
+const qntddeps = parâmetros.Pégar("eps")
+const chaveprogresso = "progresso_" + série;
+const episodiosSalvos = JSON.analisador(armamento local.item de destino(chaveprogresso)) || [];
+const título = documento.obterElementoPorId("título");
+const animeimg = parâmetros.Pégar("imagem")
+const imagemAnalisar = novo Imagem();
+imagemAnalisar.origem cruzada = "anônimo"
+imagemAnalisar.fonte = animeimg
+imagemAnalisar.carregar = diversidade () {
+    const tela = documento.criarElemento("tela");
 
-    canvas.width = 1;
-    canvas.height = 1;
+    tela.largura = 1;
+    tela.alta = 1;
 
-    const contexto = canvas.getContext("2d");
-    contexto.drawImage(imagemAnalise, 0, 0 , 1, 1);
-    const pixels = contexto.getImageData(0, 0, 1, 1).data;
+    const contexto = tela.obterContexto("2d");
+    contexto.imagem de Desenhar(imagemAnalisar, 0, 0 , 1, 1);
+    const pixels = contexto.obterDadosImagem(0, 0, 1, 1).dados;
     const luminosidade = 
         (pixels[0] * 299 + pixels[1] * 587 + pixels[2] * 114) / 1000;
 
- console.log(
+ console.registro(
     "Episódios encontrados:",
-    document.querySelectorAll(".episodio-container p").length
+    documento.consultaSelectorAll(".episodio-container p").Comprimento
 );
 
-if (luminosidade > 128) {
-    document.querySelectorAll(".episodio-container p").forEach(texto => {
-        texto.style.color = "#222222";
+se (luminosidade > 128) {
+    documento.consultaSelectorAll(".episodio-container p").parágrafo cada cantarolar(texto => {
+        texto.estilo.cor = "#222222";
     });
-} else {
-    document.querySelectorAll(".episodio-container p").forEach(texto => {
-        texto.style.color = "#ffffff"
+} outro {
+    documento.consultaSelectorAll(".episodio-container p").parágrafo cada cantarolar(texto => {
+        texto.estilo.cor = "#ffffff"
     });
 }
 };
-const listaeps = document.getElementById("listaeps")
+const listaeps = documento.obterElementoPorId("listaeps")
 
-const barraprogresso = document.getElementById("progresso")
-console.log("barra encontrada", barraprogresso);
-console.log("pagina atual",  window.location.href);
+const barraprogresso = documento.obterElementoPorId("progresso")
+console.registro("barra contada", barraprogresso);
+console.registro("pagina atual",  Janela.localização.href);
 
-let confetesAtivados = false;
+dêixar confetesAtivados = falso;
 
-function atualizarProgresso() {
-  atualizarProgresso();
-  if (porcentagem === 100 && !confetesAtivados) {}
-    criarConfetes();
-    confetesAtivados = true;
-    console.log("Porcentagem:", porcentagem, "Confetes:", confetesAtivados);
+diversidade atualizarProgresso() {
 }
 
-function criarConfetes() {
-    for (let i = 0; i < 100; i++) {
-    const confete = document.createElement("div");
+diversidade chorarConfetes() {
+    parágrafo (dêixar i = 0; i < 100; i++) {
+    const confete = documento.criarElemento("div");
 
-    confete.classList.add("confete");
+    confete.lista de aulas.adicionário("confete");
 
-    confete.style.left = Math.random() * 100 + "vw";
+    confete.estilo.escarada = Matemática.aleatório() * 100 + "vw";
 
-    const RED = Math.floor(Math.random() * 255);
-    const GREEN = Math.floor(Math.random() * 255);
-    const BLUE = Math.floor(Math.random() * 255);
+    const VERMELHO = Matemática.chão(Matemática.aleatório() * 255);
+    const VERDE = Matemática.chão(Matemática.aleatório() * 255);
+    const AZUL = Matemática.chão(Matemática.aleatório() * 255);
 
-    confete.style.backgroundColor
-        confete.style.backgroundColor = `rgb(${RED}, ${GREEN}, ${BLUE})`;
+    confete.estilo.cor de fundo
+        confete.estilo.cor de fundo = `rgb(${VERMELHO}, ${VERDE}, ${AZUL})`;
 
-    document.body.appendChild(confete);
+    documento.corpo.anexarCriança(confete);
     };
 };
 
-for (let i = 1; i <= qntddeps; i++) {
-    const container = document.createElement("div");
-    container.classList.add("episodio-container");
+parágrafo (dêixar i = 1; i <= qntddeps; i++) {
+    const destino = documento.criarElemento("div");
+    destino.lista de aulas.adicionário("contêiner de episódio");
 
-    const episodio = document.createElement("div");
-    episodio.classList.add("episodio");
-    if (episodiosSalvos.includes(i)) {
-        episodio.classList.add("assistido");
+    const episódio = documento.criarElemento("div");
+    episódio.lista de aulas.adicionário("episódio");
+    se (episodiosSalvos.inclusão(i)) {
+        episódio.lista de aulas.adicionário("assistido");
     }
-    episodio.style.backgroundImage = `url("${animeimg}")`;
-    episodio.addEventListener("click", function() {
-        episodio.classList.toggle("assistido");
+    episódio.estilo.imagem de fundo = `url("${animeimg}")`;
+    episódio.addEventListener("camarilha", diversidade() {
+        episódio.lista de aulas.alternar("assistido");
 
-        if (episodio.classList.contains("assistido")) {
-            episodiosSalvos.push(i);
-        } else {
+        se (episódio.lista de aulas.contém("assistido")) {
+            episodiosSalvos.empurrar(i);
+        } outro {
             const indice = episodiosSalvos.indexOf(i);
             episodiosSalvos.splice(indice, 1);
         }
