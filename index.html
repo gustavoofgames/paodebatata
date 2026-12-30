@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O PÃO DE BATATA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Fontes da pagina -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <section class="farinha"> <!-- Tituldo da pagina -->
+        <h1>PÃO DE BATATA</h1>
+    </section>
+</header>
+
+    <section class="butao">
+<button id="boton" class="boton">+</button> <!-- Botão para adicionar -->
+    </section>
+
+<div id="add" class="add"> <!-- janela de adicionar -->
+    <div class="info">
+        <span id="fecharadd" class="fecharadd">&times;</span>
+        <h2 class="pao">Adicionar Pão de Batata</h2>
+        <div class="textos">
+            <!-- Caixas de texto -->
+        <input 
+            type="text" 
+            id="nome"
+            class="nome"
+            placeholder="nome...">
+        </input>
+        <input 
+            type="url" 
+            id="url"
+            class="url" 
+            placeholder="Imagem...">
+        </input>
+        <input 
+            type="number" 
+            id="eps"
+            class="eps" 
+            placeholder="Número de Episódios...">
+        </input>
+        <input
+            type="url"
+            id="site"
+            class="site"
+            placeholder="Link para assistir...">
+        </input>
+        </div>
+        <button id="adicionar" class="adicionar">Adicionar</button> <!-- Botão para adicionar dentro da janela -->
+    </div>
+</div>
+
+<div id="lista" class="lista"></div> <!-- Lista de pães de batata -->
+    </section>
+<footer>
+    <p>&copy; 2026 O PÃO DE BATATA. Todos os direitos reservados.</p>
+</footer>
+    <script src="lista.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
